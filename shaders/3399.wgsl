@@ -8,17 +8,17 @@
 const NU: u32 = 1024u;
 const NI: i32 = 1024;
 const N: f32 = 1024.0;
-const U: f32 = 1.0;            // N / 256, scales spatial constants
+const U: f32 = 4.0;            // N / 256, scales spatial constants
 const G2: u32 = 2097152u;      // 2 * NU * NU
 const AB: u32 = 4194304u;      // 4 * NU * NU
-const NANTS: u32 = 8192*4;
+const NANTS: u32 = 8192;
 const STEPS: i32 = 256;
-const LEN: f32 = 3.618;          // ant step length in cells
-const SENSE: f32 = 37.0;
-const REACH: f32 = 32.0 * U * 0.75;
+const LEN: f32 = .618;          // ant step length in cells
+const SENSE: f32 = 48.0;
+const REACH: f32 = 32.0 * U * 0.5;
 
-const A_SELF: f32 = 11.28;
-const A_REL: f32 = 17.14;
+const A_SELF: f32 = 7.28;
+const A_REL: f32 = 7.14;
 const DEP: f32 = 0.016;
 const ROT: f32 = .01;
 const ABSB: f32 = 1.0;
