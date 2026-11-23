@@ -13,19 +13,19 @@ const G2: u32 = 2097152u;      // 2 * NU * NU
 const AB: u32 = 4194304u;      // 4 * NU * NU
 const NANTS: u32 = 8192;
 const STEPS: i32 = 256;
-const LEN: f32 = .618;          // ant step length in cells
-const SENSE: f32 = 48.0;
-const REACH: f32 = 32.0 * U * 0.5;
+const LEN: f32 = 10.0;          // ant step length in cells
+const SENSE: f32 = 256.0;
+const REACH: f32 = 64.0 * U * 0.5;
 
-const A_SELF: f32 = 7.28;
-const A_REL: f32 = 7.14;
-const DEP: f32 = 0.016;
-const ROT: f32 = .01;
-const ABSB: f32 = 1.0;
-const DIFF: f32 = 0.9;
-const DECAY: f32 = 0.1;
-const GAIN: f32 = 6.0;
-const GLOW: f32 = 1.0;
+const A_SELF: f32 = 13.0;
+const A_REL: f32 = 25.0;
+const DEP: f32 = 0.0025;
+const ROT: f32 = .00;
+const ABSB: f32 = .12;
+const DIFF: f32 = 0.5;
+const DECAY: f32 = 0.10;
+const GAIN: f32 = 7.0;
+const GLOW: f32 = .75;
 const R3: f32 = 0.57735027;
 
 struct Ch { lo: vec4f, hi: vec4f }
