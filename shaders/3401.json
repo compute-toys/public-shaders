@@ -7,9 +7,9 @@
     "uniforms": [
       {
         "name": "scale",
-        "value": 2.648,
+        "value": 147.228,
         "minRange": 1,
-        "maxRange": 150
+        "maxRange": 145
       }
     ],
     "textures": [
@@ -20,7 +20,7 @@
         "img": "/textures/blank.png"
       }
     ],
-    "float32Enabled": true,
+    "float32Enabled": false,
     "screenHDRFormat": false,
     "language": "wgsl"
   },

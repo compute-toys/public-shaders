@@ -203,13 +203,9 @@ fn marchVoxel(ro: vec3f, rd: vec3f) -> vec2f {
 #workgroup_count voxel_pass 60 60 60
 @compute @workgroup_size(5, 5, 5)
 fn voxel_pass(@builtin(global_invocation_id) id: vec3u) {
-
-    if PREVIOUS_SCALE != custom.scale {
-    // PREVIOUS_SCALE = custom.scale;
     let p = voxelToWorld(id);
     let d = map(p);
     VOXEL_PASS_TEXTURE[id.x][id.y][id.z] = d;
-    }
 }
 
 // --------------------------------------------------
