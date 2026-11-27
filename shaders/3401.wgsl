@@ -4,8 +4,10 @@
 #define SCALE (1 / custom.scale)
 
 #storage PREVIOUS_SCALE f32
+
 #storage VOXEL_PASS_TEXTURE array<array<array<f32, RES>, RES>, RES>
 
+#define VOXEL_PASS_ORIGIN vec3f(0)
 #define CAMERA_ORIGIN vec3f(0,0,3)
 
 const EPS = 0.001;
@@ -73,7 +75,7 @@ fn worldToVoxelId(p: vec3f) -> vec3u {
     return vec3u(clamp(
         floor(worldToVoxel(p)),
         vec3f(0.0),
-        vec3f(f32(RES - 1))
+        vec3f(RES)
     ));
 }
 
@@ -83,8 +85,8 @@ fn worldToVoxelId(p: vec3f) -> vec3u {
 
 // World-space position of the first voxel center.
 fn voxelOrigin() -> vec3f {
-    return vec3f(0) -
-        vec3f(f32(RES - 1) * 0.5 * SCALE);
+    return VOXEL_PASS_ORIGIN -
+        vec3f(RES / 2.0 * SCALE);
 }
 
 // Convert voxel coordinates to world coordinates.
