@@ -4,7 +4,14 @@
   "name": "Raymarch caching 2D",
   "description": "",
   "body": {
-    "uniforms": [],
+    "uniforms": [
+      {
+        "name": "res",
+        "value": 85.219,
+        "minRange": 0,
+        "maxRange": 1000
+      }
+    ],
     "textures": [
       {
         "img": "/textures/blank.png"

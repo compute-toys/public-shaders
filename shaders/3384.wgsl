@@ -1,6 +1,8 @@
 #define BUFFER_A 1
 #define BUFFER_B 2
-#define RES 100
+
+#define RES 30
+
 #define WORKGROUP_SIZE_GRID 4
 #calcdefine INVOCATION_X SCREEN_WIDTH / RES / WORKGROUP_SIZE_GRID + 1
 #calcdefine INVOCATION_Y SCREEN_HEIGHT / RES / WORKGROUP_SIZE_GRID +1
@@ -41,15 +43,15 @@ fn rotate2D(p: vec2<f32>, angle: f32) -> vec2<f32> {
 
 fn bilinear_interpolation(uv: vec2f) -> f32 {
 
-    let grid_pos = uv * f32(SCREEN_WIDTH) / f32(RES);
+    let grid_pos = uv * SCREEN_WIDTH / RES;
 
     let p = floor(grid_pos);
     let f = fract(grid_pos);
 
-    let p00 = vec2i(p) * i32(RES);
-    let p10 = p00 + vec2i(i32(RES), 0);
-    let p01 = p00 + vec2i(0, i32(RES));
-    let p11 = p00 + vec2i(i32(RES), i32(RES));
+    let p00 = vec2i(p) * RES;
+    let p10 = p00 + vec2i(RES, 0);
+    let p01 = p00 + vec2i(0, RES);
+    let p11 = p00 + vec2i(RES, RES);
 
     let d00 = textureLoad(pass_in, p00, BUFFER_A, 0).r;
     let d10 = textureLoad(pass_in, p10, BUFFER_A, 0).r;
@@ -66,9 +68,9 @@ fn bilinear_interpolation(uv: vec2f) -> f32 {
 @compute @workgroup_size(WORKGROUP_SIZE_GRID, WORKGROUP_SIZE_GRID)
 fn grid_pass(@builtin(global_invocation_id) id: vec3u) {
 
-    let pixel = id.xy * u32(RES);
+    let pixel = id.xy * RES;
 
-    let uv = vec2f(pixel) / f32(SCREEN_WIDTH);
+    let uv = vec2f(pixel) / SCREEN_WIDTH;
 
     let d_circle = sdCircle(uv - vec2f(0.2, 0.28), 0.1);
 
@@ -96,7 +98,7 @@ fn grid_pass(@builtin(global_invocation_id) id: vec3u) {
 fn normal_raymarching(@builtin(global_invocation_id) id: vec3u) {
 
 
-    let uv = vec2f(id.xy) / f32(SCREEN_WIDTH);
+    let uv = vec2f(id.xy) / SCREEN_WIDTH;
 
     let d_circle = sdCircle(uv - vec2f(0.2, 0.28), 0.1);
 
@@ -123,7 +125,7 @@ fn normal_raymarching(@builtin(global_invocation_id) id: vec3u) {
 @compute @workgroup_size(16, 16)
 fn main_image(@builtin(global_invocation_id) id: vec3u) {
 
-    let uv = vec2f(id.xy) / f32(SCREEN_WIDTH);
+    let uv = vec2f(id.xy) / SCREEN_WIDTH;
 
 
     let d = bilinear_interpolation(uv);
